@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 const cards = [
 	{
-		title: "Productos",
+		title: "Inventario de Productos",
 		description: "Consulta y administra el inventario actual.",
 		to: "/productos",
 	},

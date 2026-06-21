@@ -1,33 +1,26 @@
 import { NavLink } from "react-router-dom";
+import {
+	LayoutDashboard,
+	Package,
+	Plus,
+} from "lucide-react";
 
 const navItems = [
-    {
-        to: "/",
-        label: "Dashboard",
-        icon: (
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M3 13h8V3H3v10zm0 8h8v-4H3v4zm10 0h8V11h-8v10zm0-18v4h8V3h-8z" />
-            </svg>
-        ),
-    },
-    {
-        to: "/productos",
-        label: "Productos",
-        icon: (
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M3 7h18M6 3h12l3 4H3l3-4zm-1 4h14v14H5V7z" />
-            </svg>
-        ),
-    },
-    // {
-    //     to: "/productos/nuevo",
-    //     label: "Nuevo producto",
-    //     icon: (
-    //         <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
-    //             <path d="M12 5v14m-7-7h14" />
-    //         </svg>
-    //     ),
-    // },
+	{
+		to: "/",
+		label: "Dashboard",
+		icon: LayoutDashboard,
+	},
+	{
+		to: "/productos",
+		label: "Productos",
+		icon: Package,
+	},
+	// {
+	// 	to: "/productos/nuevo",
+	// 	label: "Nuevo producto",
+	// 	icon: Plus,
+	// },
 ];
 
 export default function Sidebar({ isOpen, onClose }) {
@@ -64,7 +57,10 @@ export default function Sidebar({ isOpen, onClose }) {
                     </div>
 
                     <nav className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-2">
-                        {navItems.map((item) => (
+                        {navItems.map((item) => {
+                        const Icon = item.icon;
+
+                        return (
                             <NavLink
                                 key={item.to}
                                 to={item.to}
@@ -78,11 +74,13 @@ export default function Sidebar({ isOpen, onClose }) {
                                 }
                             >
                                 <span className="grid h-7 w-7 place-items-center rounded-md bg-slate-200/80 text-current transition group-hover:bg-slate-200">
-                                    {item.icon}
+                                    <Icon size={18} strokeWidth={2} />
                                 </span>
+
                                 <span>{item.label}</span>
                             </NavLink>
-                        ))}
+                        );
+                    })}
                     </nav>
                 </div>
             </aside>
